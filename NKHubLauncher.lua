@@ -16,7 +16,8 @@ local GameScripts = {
     [125677257801200] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/NSS.lua",
     [115080437808566] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/CAGT.lua",
     [124783046867240] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/PMAF.lua",
-    [131921001152320] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/PMCA.lua"
+    [131921001152320] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/PMCA.lua",
+    [72712072901405] = "https://raw.githubusercontent.com/CranCodes/nkhubs/refs/heads/main/MANF.lua"
 }
 
 --// DETECT GAME
