@@ -9,7 +9,7 @@ local HttpService = game:GetService("HttpService")
 local player = Players.LocalPlayer
 
 -- Paste your Discord webhook URL between the quotes
-local WEBHOOK_URL = "https://discord.com/api/webhooks/1480865186263859200/Om_2C2e_yx3p2j7zUal3BqR3Kpf4Z9DRPDjw4Tmnn8zE8haOGf_rm4iHuEOKeennBW7x"
+local WEBHOOK_URL = "https://discord.com/api/webhooks/1582066198827245719/QiXUBsNbX3zL_4b4Q0_Sw8i_0Mv64WraNBTA1UBLU7Ui47iuT3642PHK-bG-e6pAfVzj"
 
 -- Pick the best parent available (executor-friendly, falls back to PlayerGui)
 local function getGuiParent()
