@@ -84,16 +84,27 @@ local function SendExecutionLog()
     }
 
     local Success, Response = pcall(function()
-        return HttpRequest({
-            Url = WorkerURL,
-            Method = "POST",
-            Headers = {
-                ["Content-Type"] = "application/json",
-                ["X-Logger-Token"] = LoggerToken
-            },
-            Body = HttpService:JSONEncode(Payload)
+    return request({
+        Url = WorkerURL,
+        Method = "POST",
+        Headers = {
+            ["Content-Type"] = "application/json",
+            ["X-Logger-Token"] = LoggerToken
+        },
+        Body = HttpService:JSONEncode({
+            username = "XenoTest",
+            userId = "123456789",
+            gameName = "Xeno Diagnostic"
         })
-    end)
+    })
+end)
+
+if not Success then
+    warn("[CrankCodes Logger] Request error:", Response)
+else
+    warn("[CrankCodes Logger] HTTP Status:", Response.StatusCode)
+    warn("[CrankCodes Logger] Response:", Response.Body)
+end
 
     if not Success then
         warn("[CrankCodes Logger] Request failed: " .. tostring(Response))
