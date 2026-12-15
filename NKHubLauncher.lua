@@ -66,22 +66,47 @@ local function SendExecutionLog()
 
     local HttpService = game:GetService("HttpService")
 
-local Response = request({
-    Url = WorkerURL,
-    Method = "POST",
-    Headers = {
-        ["Content-Type"] = "application/json",
-        ["X-Logger-Token"] = LoggerToken
-    },
-    Body = HttpService:JSONEncode({
-        username = "XenoTest",
-        userId = "123456789",
-        gameName = "Xeno Diagnostic"
-    })
-})
+    local HttpRequest =
+        request
+        or http_request
+        or (syn and syn.request)
+        or (http and http.request)
 
-print("Status:", Response.StatusCode)
-print("Body:", Response.Body)
+    if type(HttpRequest) ~= "function" then
+        warn("[CrankCodes Logger] No HTTP request function available.")
+        return
+    end
+
+    local Payload = {
+        username = Player.Name,
+        userId = tostring(Player.UserId),
+        gameName = GameName
+    }
+
+    local Success, Response = pcall(function()
+        return HttpRequest({
+            Url = WorkerURL,
+            Method = "POST",
+            Headers = {
+                ["Content-Type"] = "application/json",
+                ["X-Logger-Token"] = LoggerToken
+            },
+            Body = HttpService:JSONEncode(Payload)
+        })
+    end)
+
+    if not Success then
+        warn("[CrankCodes Logger] Request failed: " .. tostring(Response))
+        return
+    end
+
+    local Status = Response.StatusCode or Response.Status
+
+    if Status and Status ~= 200 then
+        warn("[CrankCodes Logger] HTTP error: " .. tostring(Status))
+    end
+end
+
 -- Automatically log execution without affecting the loading GUI
 task.spawn(SendExecutionLog)
 
