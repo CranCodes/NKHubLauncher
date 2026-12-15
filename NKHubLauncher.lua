@@ -42,7 +42,7 @@ local WorkerURL = "https://nkhublogger.wambadamagain.workers.dev/"
 
 -- Paste the LOGGER_TOKEN secret value here.
 -- This is NOT your Discord webhook URL.
-local LoggerToken = "YOUR_LOGGER_TOKEN"
+local LoggerToken = "cKayunlmPh"
 
 -- Exclude your own accounts
 local ExcludedUserIds = {
