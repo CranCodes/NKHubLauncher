@@ -34,6 +34,82 @@ pcall(function()
     GameName = Info.Name
 end)
 
+--// CRANKCODES EXECUTION LOGGER
+
+local LoggingEnabled = true
+
+local WorkerURL = "https://nkhublogger.wambadamagain.workers.dev/"
+
+-- Paste the LOGGER_TOKEN secret value here.
+-- This is NOT your Discord webhook URL.
+local LoggerToken = "YOUR_LOGGER_TOKEN"
+
+-- Exclude your own accounts
+local ExcludedUserIds = {
+    123456789, -- Main account
+    987654321, -- Alternate account
+}
+
+local function IsExcluded(UserId)
+    for _, ID in ipairs(ExcludedUserIds) do
+        if UserId == ID then
+            return true
+        end
+    end
+
+    return false
+end
+
+local function SendExecutionLog()
+    if not LoggingEnabled then return end
+    if IsExcluded(Player.UserId) then return end
+
+    local HttpService = game:GetService("HttpService")
+
+    local HttpRequest =
+        request
+        or http_request
+        or (syn and syn.request)
+        or (http and http.request)
+
+    if type(HttpRequest) ~= "function" then
+        warn("[CrankCodes Logger] No HTTP request function available.")
+        return
+    end
+
+    local Payload = {
+        username = Player.Name,
+        userId = tostring(Player.UserId),
+        gameName = GameName
+    }
+
+    local Success, Response = pcall(function()
+        return HttpRequest({
+            Url = WorkerURL,
+            Method = "POST",
+            Headers = {
+                ["Content-Type"] = "application/json",
+                ["X-Logger-Token"] = LoggerToken
+            },
+            Body = HttpService:JSONEncode(Payload)
+        })
+    end)
+
+    if not Success then
+        warn("[CrankCodes Logger] Request failed: " .. tostring(Response))
+        return
+    end
+
+    local Status = Response.StatusCode or Response.Status
+
+    if Status and Status ~= 200 then
+        warn("[CrankCodes Logger] HTTP error: " .. tostring(Status))
+    end
+end
+
+-- Automatically log execution without affecting the loading GUI
+task.spawn(SendExecutionLog)
+
 --// CREATE GUI
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "UniversalLoader"
